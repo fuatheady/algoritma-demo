@@ -54,9 +54,9 @@ body.host main{max-width:1280px;padding:20px 32px 90px}
 .url{font-size:20px;word-break:break-all;color:var(--mut);margin-top:10px}
 .count{font-size:84px;font-weight:800;line-height:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:18px;animation:pop .35s;cursor:pointer}
+.chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:18px;animation:pop .35s;cursor:pointer}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
-.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px;align-items:start}
 .col{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:16px;min-height:280px}
 .col h3{font-size:22px}.col .n{font-size:56px;font-weight:800;color:var(--c);line-height:1.1}
 .bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);transition:width .5s}
@@ -69,7 +69,7 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:
 nav button{padding:8px 14px;font-size:15px;border-radius:10px}
 nav button.on{background:var(--ac);border-color:var(--ac)}
 #net{font-size:13px;color:var(--mut)}
-@media(max-width:900px){.cols{grid-template-columns:1fr 1fr}.join{grid-template-columns:1fr}}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.join{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2483,7 +2483,7 @@ function player(code,local){
   Q.forEach((q,i)=>{const g=q.o[me.a[i]][1];const li=el("<li><span></span><br><b></b></li>");li.querySelector("span").textContent=q.o[me.a[i]][0];
    const b=li.querySelector("b");b.textContent=g<0?"→ Sana ne zaman ve nasıl seslenileceği":"→ "+SEG[g].ad+" puanı +"+WEIGHT[q.k];b.style.color=g<0?"var(--mut)":SEG[g].c;ul.querySelector("ul").appendChild(li)});
   box.appendChild(ul);
-  box.appendChild(el('<div class="box"><h4>Peki bu iddialar doğru mu?</h4><p><b>Hayır.</b> Stok uyarısı, test ve satış sayısı bu demo için uyduruldu. Gerçek hayatta bunu yapmak tüketiciyi yanıltmaktır. Fark ettin mi?</p></div>'));
+  box.appendChild(el('<div class="box"><h4>Peki bu iddialar doğru mu?</h4><p><b>Hayır.</b> Stok, test, popülerlik iddiaları ve ürün özellikleri bu demo için uyduruldu. Gerçek hayatta bunu yapmak tüketiciyi yanıltmaktır. Fark ettin mi?</p></div>'));
   const vote=el('<div class="box"><h4>Algoritma seni doğru tanıdı mı?</h4><div class="row"><button type="button">Evet</button><button type="button">Hayır</button></div></div>');
   const bs=vote.querySelectorAll("button");
   const lock=v=>{bs.forEach((b,i)=>{b.disabled=true;if((i===0)===v){b.style.opacity=1;b.style.borderColor="var(--ac)"}});if(!vote.querySelector("p"))vote.appendChild(el('<p class="m" style="margin-top:10px">Kaydedildi. Ekrana bak.</p>'))};
