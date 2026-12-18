@@ -54,7 +54,7 @@ body.host main{max-width:1280px;padding:20px 32px 90px}
 .url{font-size:20px;word-break:break-all;color:var(--mut);margin-top:10px}
 .count{font-size:84px;font-weight:800;line-height:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:18px;animation:pop .35s;cursor:pointer}
+.chip{cursor:default;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:18px;animation:pop .35s;cursor:pointer}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px;align-items:start}
 .col{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:16px;min-height:280px}
@@ -2509,7 +2509,7 @@ function host(){
  document.body.classList.add("host");
  let st=store.get("demo-sunum");
  if(!st||!st.code||Date.now()-st.t>6*3600e3)st={code:newCode(),t:Date.now(),phase:0,hidden:[]};
- let code=st.code,phase=st.phase||0,rows=[],votes=[],online=null,hidden=new Set(st.hidden),local=false,drawn=-1;
+ let code=st.code,phase=st.phase||0,rows=[],votes=[],online=null,hidden=new Set(),local=false,drawn=-1;
  const save=()=>store.set("demo-sunum",{code,t:st.t,phase,hidden:[...hidden]});
  save();
  const base=location.href.split("#")[0];
@@ -2525,7 +2525,7 @@ function host(){
  }
  async function loop(){await poll();setTimeout(loop,2000)}
  function data(){return rows.filter(r=>Array.isArray(r.cevaplar)&&r.cevaplar.length===5&&r.cevaplar.every((x,i)=>Q[i].o[x])).map(r=>({id:r.id,name:clean(String(r.takma_ad)),...analyse(r.cevaplar)}))}
- function chip(d){const c=el('<span class="chip" title="Gizlemek için tıkla"></span>');c.textContent=d.name;c.onclick=()=>{hidden.add(d.id);render()};return c}
+ function chip(d){const c=el('<span class="chip"></span>');c.textContent=d.name;return c}
  function bar(){
   nav.hidden=false;wipe(nav);
   PH.forEach((p,i)=>{const b=el("<button></button>");b.textContent=p;if(!local&&i===phase)b.className="on";b.onclick=()=>{local=false;document.body.classList.add("host");phase=i;render()};nav.appendChild(b)});
